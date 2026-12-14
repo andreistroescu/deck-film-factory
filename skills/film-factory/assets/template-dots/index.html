@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="/kit/film.css">
+<style>
+  /* The dots look: two greys, one typeface at one small size, and a field of dots that acts out each line.
+     PLACEHOLDER: the system font and these two greys are here so the template runs. Use the subject's own typeface
+     (font files in this folder, @font-face here, listed under `fonts` in film.js) and its own light and dark
+     (here and in dotField() in film.js). Keep it to two tones; the look depends on having no third colour. */
+  :root { --light: rgb(217,217,217); --dark: rgb(34,34,34); --face: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { background: var(--light); font: 400 44px/1.2 var(--face); letter-spacing: 0.005em; }
+  #field { position: absolute; inset: 0; }
+  [data-scene] { color: var(--dark); }
+  [data-scene].dark { color: var(--light); }
+  /* every line is placed from the middle of the frame: --x and --y are offsets in pixels */
+  .say { position: absolute; left: 50%; top: 50%; width: max-content; white-space: nowrap; transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))); }
+  .say.in-disc { color: var(--light); }
+  .dark .say.in-disc { color: var(--dark); }
+</style>
+</head>
+<body>
+<!-- Outside any scene: the one field of dots, drawn in film.js. The scenes below hold only the words. -->
+<canvas id="field"></canvas>
+
+<section data-scene="busy">
+  <p class="say" data-fx="window" data-at="0.7" data-hold="5" data-out="4.3">the problem, asked as the viewer would ask it?</p>
+</section>
+
+<section data-scene="heap">
+  <p class="say" style="--y:80px" data-fx="window" data-at="0.9" data-out="2.4">too much of something</p>
+</section>
+
+<section data-scene="focus" class="dark">
+  <p class="say" data-fx="window" data-at="0.5" data-last="1" data-out="2.2">then it comes down to</p>
+  <p class="say in-disc" data-fx="fade" data-at="2.9" data-out="4.4">focus</p>
+</section>
+
+<section data-scene="yes">
+  <p class="say" style="--y:250px" data-fx="window" data-at="0.8" data-out="2.3">a hundred ideas go in</p>
+  <p class="say" style="--y:300px" data-fx="window" data-at="3.3" data-out="5.0">and one comes out.</p>
+</section>
+
+<section data-scene="simple">
+  <p class="say" style="--y:60px" data-fx="fade" data-at="0.7" data-out="1.9">take one away</p>
+  <p class="say in-disc" data-fx="fade" data-at="2.5" data-out="3.5">keep one</p>
+</section>
+
+<section data-scene="sign" class="dark">
+  <p class="say" data-fx="window" data-at="1.5" data-gap="0.22">Signed by whoever made it</p>
+</section>
+
+<script type="module" src="film.js"></script>
+</body>
+</html>

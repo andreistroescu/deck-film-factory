@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="/kit/film.css">
+<style>
+  /* PLACEHOLDER LOOK. These colours and the system font are here so the template runs; none of them may survive into a
+     finished film. Take the look from the subject: its colours, its typeface (font files in this folder, @font-face
+     here, and listed under `fonts` in film.js), its shapes. */
+  :root { --ground: #1c1f2b; --ink: #f4f4f0; --accent: #ffd23f; --accent-ink: #1c1f2b; --edge: 64px; --display: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--display); }
+  [data-scene] { padding: 200px var(--edge) 170px; display: flex; flex-direction: column; justify-content: center; }
+  #film-wipe { background: var(--accent); border-radius: 24px; }
+
+  #top { position: absolute; z-index: 5; left: var(--edge); right: var(--edge); top: var(--edge); display: flex; justify-content: space-between; align-items: flex-start; }
+  #mark { font-weight: 800; font-size: 34px; letter-spacing: -0.01em; }
+  .plate { display: inline-block; padding: 14px 28px; border-radius: 22px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 40px; white-space: nowrap; }
+
+  .facts { display: flex; gap: 36px; font-weight: 700; font-size: 30px; opacity: .85; }
+  .headline { margin-top: 28px; font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; }
+  .headline .ln + .ln { margin-top: 8px; }
+  .payoff { margin-top: 30px; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+  .counter { font-weight: 900; font-size: 520px; line-height: 0.82; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .lock { display: flex; flex-direction: column; gap: 10px; }
+  .lock .ln { font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; }
+  .lock .ln.on-plate { margin: 14px 0 0 10px;   /* a turned plate is wider than it looks: the check measures its real box */ padding: 0.1em 0.24em 0.14em; border-radius: 22px; background: var(--accent); color: var(--accent-ink); rotate: -2deg; }
+  .rows { margin-top: 40px; display: flex; flex-direction: column; }
+  .row { align-self: flex-start; max-width: 880px; padding: 16px 30px 18px; border-radius: 22px; background: var(--ink); color: var(--ground); font-weight: 800; font-size: 38px; line-height: 1.1; }
+  .row:nth-child(even) { align-self: flex-end; background: var(--accent); color: var(--accent-ink); }
+  .row + .row { margin-top: -8px; }
+  .row small { display: block; margin-top: 4px; font-weight: 600; font-size: 23px; opacity: .7; }
+  .band { margin-top: 32px; padding-top: 22px; border-top: 2px solid rgba(255,255,255,.25); display: flex; justify-content: space-between; font-weight: 800; font-size: 34px; }
+</style>
+</head>
+<body>
+<!-- Outside any scene: stays for the whole film. data-during limits it to some scenes; its data-at counts film seconds. -->
+<div id="top">
+  <div id="mark" data-fx="rise" data-at="0.1">Name</div>
+  <div class="plate" data-fx="drop" data-at="0.3" data-r="-2" data-during="open list end">What this is</div>
+</div>
+
+<section data-scene="open">
+  <div class="facts" data-fx="rise" data-at="0.3"><span>A fact</span><span>Another fact</span></div>
+  <div class="counter" data-fx="count" data-at="0.35" data-to="10" data-from="1" data-pad="2" data-dur="1.9">10</div>
+  <p class="payoff" data-fx="rise" data-at="2.3">what the number counts.</p>
+</section>
+
+<section data-scene="ask">
+  <!-- a lockup: every line sized to the full measure (film.js does it), arriving from alternating sides -->
+  <div class="lock" data-over>
+    <span class="ln" data-fx="slam" data-at="0.1" data-side="left">The question</span>
+    <span class="ln" data-fx="slam" data-at="0.27" data-side="right">your audience</span>
+    <span class="ln on-plate" data-fx="pop" data-at="0.5">already has?</span>
+  </div>
+</section>
+
+<section data-scene="list">
+  <div class="facts" data-fx="rise" data-at="0.05"><span>Three things</span></div>
+  <h1 class="headline" data-fx="words" data-at="0.15" style="font-size:84px">What you get, said in one line.</h1>
+  <div class="rows" data-each="throw" data-at="0.5" data-step="0.2" data-over>
+    <div class="row">The first thing<small>who or what stands behind it</small></div>
+    <div class="row">The second thing<small>who or what stands behind it</small></div>
+    <div class="row">The third thing<small>who or what stands behind it</small></div>
+  </div>
+</section>
+
+<section data-scene="end">
+  <div class="facts" data-fx="rise" data-at="0.3"><span>By a date</span><span>At a place</span></div>
+  <h1 class="headline" id="call" data-fx="punch" data-at="0.4"><span class="ln">Do this</span><span class="ln">one thing.</span></h1>
+  <p class="payoff" data-fx="rise" data-at="1.4">The deadline, in words.</p>
+  <div class="band" data-fx="rise" data-at="1.9"><span>The line they should leave with.</span><span style="opacity:.55">Where to go</span></div>
+</section>
+
+<script type="module" src="film.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="/kit/stage.css">
+<style>
+/* THE LOOK. Replace every token with the subject's own: its colours, its typeface (as files in this folder, see
+   the @font-face note below), its way of ruling and spacing. The values here are placeholders, not a house style. */
+:root{--ground:#0C0C0D;--ink:#F5F5F3;--mute:#9A9A96;--accent:#4F7CFF;--font:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
+/* @font-face{font-family:"Brand";src:url("fonts/brand-400.woff2") format("woff2");font-weight:400}   fonts travel with the deck */
+:where(#stage *){box-sizing:border-box;margin:0;padding:0}
+#stage{background:var(--ground);color:var(--ink);font:400 34px/1.3 var(--font);-webkit-font-smoothing:antialiased}
+/* The stage is 1920×1080. Everything is placed on it in pixels, like a poster, and scales with the screen. */
+.sc>*{position:absolute}
+.t1{font-size:150px;font-weight:700;line-height:1;letter-spacing:-.035em}
+.t2{font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.t3{font-size:52px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.body{font-size:34px;line-height:1.3}
+.cap{font-size:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mute{color:var(--mute)}.accent{color:var(--accent)}
+.rule{height:2px;background:currentColor;transform-origin:0 50%}
+.tn{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- A scene is a section. Each press inside it is a step: data-step (default 1). data-a="type:delay:duration" is how
+     an element enters, counted from its press. An element without data-a is simply there: this caption is the curtain. -->
+<section class="sc" id="sc-title">
+  <p class="cap mute" style="left:96px;top:96px">__TITLE__</p>
+  <h1 class="t1" style="left:90px;top:330px"><span data-a="rise:0.1">The claim of the talk,</span><span class="accent" data-a="block:0.5">in two lines.</span></h1>
+  <p class="body mute" style="left:96px;top:760px;width:900px" data-a="fade:1.2">Who is speaking, and what the next minutes are for.</p>
+</section>
+
+<!-- Four presses: the heading, then one point at a time, so each arrives when it is said. -->
+<section class="sc" id="sc-points">
+  <h2 class="t2" style="left:96px;top:96px" data-a="rise:0.4">One idea to a press.</h2>
+  <div class="rule mute" style="left:96px;top:300px;width:1728px" data-a="draw:0.7"></div>
+  <p class="t3" style="left:96px;top:380px" data-step="2" data-a="rise:0">The first point, as you start to say it.</p>
+  <p class="t3" style="left:96px;top:520px" data-step="3" data-a="rise:0">The second, when you get to it.</p>
+  <p class="t3 accent" style="left:96px;top:660px" data-step="4" data-a="rise:0">The third, which is the one to remember.</p>
+</section>
+
+<!-- A number that counts up, and its source. This scene leaves by fading (see deck.js). -->
+<section class="sc" id="sc-number">
+  <p class="t1 accent tn" style="left:90px;top:250px;font-size:280px" data-a="count:0.2:0.9" data-to="64" data-suffix="%">64%</p>
+  <p class="t3" style="left:96px;top:600px;width:1100px" data-a="fade:0.9">of what, measured how, by whom.</p>
+  <p class="body mute" style="left:96px;top:900px" data-step="2" data-a="fade:0">Source: name it, with the year.</p>
+</section>
+
+<section class="sc" id="sc-close">
+  <h2 class="t2" style="left:96px;top:380px;width:1500px"><span data-a="rise:0.2">The one sentence</span><span data-a="rise:0.3">they should leave with.</span></h2>
+  <div class="rule accent" style="left:96px;top:640px;width:400px" data-a="draw:0.8"></div>
+  <p class="body mute" style="left:96px;top:690px" data-a="fade:1.1">Name · contact</p>
+</section>
+
+</div>
+<script type="module" src="deck.js"></script>
+</body>
+</html>

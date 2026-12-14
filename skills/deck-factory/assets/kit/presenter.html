@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter</title>
+<style>
+/* The presenter's own window: what to say now, what the next press brings, and the time. Plain on purpose. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#111;color:#f2f2f2;font:400 18px/1.4 system-ui,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto;gap:20px;padding:24px}
+header{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid #333;padding-bottom:16px}
+#elapsed{font-size:56px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+#count,#wallclock{font-size:22px;color:#aaa;font-variant-numeric:tabular-nums}
+#status{margin-left:auto;font-size:15px;color:#aaa}
+#status.rec{color:#ff6257}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;min-height:0}
+h2{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:8px}
+.label{font-size:22px;font-weight:600;margin-bottom:10px}
+#now-notes{font-size:30px;line-height:1.3;white-space:pre-wrap}
+#next-notes{color:#bbb;white-space:pre-wrap}
+#thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border:1px solid #333;margin-bottom:12px;display:block}
+footer{font-size:14px;color:#777}
+kbd{font:inherit;color:#bbb;border:1px solid #444;border-radius:3px;padding:0 5px}
+</style>
+</head>
+<body>
+<header><span id="elapsed">0:00</span><span id="count">–</span><span id="wallclock"></span><span id="status">Waiting for the stage window…</span></header>
+<main>
+  <section><h2>Now</h2><p class="label" id="now-label"></p><p id="now-notes"></p></section>
+  <section><h2>Next press</h2><img id="thumb" alt=""><p class="label" id="next-label"></p><p id="next-notes"></p></section>
+</main>
+<footer>The clicker works from this window too. <kbd>T</kbd> restarts the timer. Next-pose pictures appear once the stills have been made.</footer>
+<script type="module">
+import { keyOf } from './keys.js';
+const q = new URLSearchParams(location.search), id = q.get('deck'), stills = q.get('stills') ?? `/out/${id}/stills/`, $ = s => document.querySelector(s);
+// Two ways to the stage: the window that opened this one (the only way for a deck opened from a folder), or else the
+// channel shared by every window of this address. Keys go by one of them only, so a press is never counted twice.
+const up = window.opener && !window.opener.closed ? window.opener : null;
+let ch = null; try { ch = new BroadcastChannel(`deck-factory:${id}`); } catch {}
+const send = m => { try { if (up) up.postMessage({ ...m, deck: id }, '*'); else ch?.postMessage(m); } catch {} };
+let meta = null, state = null, t0 = null, beat = 0;
+const two = n => String(n).padStart(2, '0');
+function draw() {
+  if (!meta || !state) return;
+  const now = meta.stops[state.target], next = meta.stops[state.target + 1];
+  $('#count').textContent = `${state.target} / ${meta.stops.length - 1}`;
+  $('#now-label').textContent = now.label; $('#now-notes').textContent = now.notes || '';
+  $('#next-label').textContent = next ? next.label : 'End of the deck'; $('#next-notes').textContent = next?.notes || '';
+  const img = $('#thumb'), src = next ? `${stills}${two(state.target + 1)}.jpg` : '';
+  if (img.dataset.src !== src) { img.dataset.src = src; img.style.visibility = 'hidden'; if (src) img.src = src; }
+  $('#status').textContent = state.taking ? 'Recording a take' : state.blank ? 'Screen is blank' : meta.title;
+  $('#status').className = state.taking ? 'rec' : '';
+  if (t0 === null && state.target > meta.start) t0 = Date.now();   // the timer starts with the first press
+}
+$('#thumb').onload = e => { e.target.style.visibility = 'visible'; };
+const hear = m => {
+  if (m.type === 'meta') { meta = m.meta; document.title = `Presenter · ${meta.title}`; }
+  if (m.type === 'state') state = m;
+  draw();
+};
+if (ch) ch.onmessage = e => hear(e.data);
+addEventListener('message', e => { if (e.source === up && e.data?.deck === id) hear(e.data); });
+send({ type: 'hello' });
+setInterval(() => {
+  const d = new Date(); $('#wallclock').textContent = `${two(d.getHours())}:${two(d.getMinutes())}`;
+  const s = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000); $('#elapsed').textContent = `${Math.floor(s / 60)}:${two(s % 60)}`;
+  if (!meta || ++beat % 4 === 0) send({ type: 'hello' });   // keeps asking, so a stage window that was reloaded finds this one again
+}, 500);
+addEventListener('keydown', e => {
+  if (e.key === 't' || e.key === 'T') { t0 = null; return; }
+  const k = keyOf(e); if (!k) return;
+  e.preventDefault();
+  if (!e.repeat && k !== 'presenter') send({ type: 'key', k });
+});
+</script>
+</body>
+</html>

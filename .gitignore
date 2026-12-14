@@ -1,0 +1,8 @@
+/decks/
+/films/
+/out/
+node_modules/
+.DS_Store
+Thumbs.db
+/deck-factory.json
+/film-factory.json

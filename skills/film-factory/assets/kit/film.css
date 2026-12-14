@@ -1,0 +1,11 @@
+/* Film factory: the frame. A film's own look goes in its own <style>, after this sheet. */
+* { margin: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; background: #000; }
+body { width: var(--W, 1080px); height: var(--H, 1350px); overflow: hidden; position: relative; }
+[data-scene] { position: absolute; inset: 0; overflow: hidden; }
+.w { display: inline-block; white-space: pre; }                        /* a word, as the word-by-word entrances split it */
+.ln { display: block; white-space: nowrap; width: max-content; }      /* a line that must not wrap: what fit() sizes */
+/* the plate that crosses the frame on a wipe; give it the film's colour and corner in the film's own CSS */
+#film-wipe { position: absolute; z-index: 90; left: -30%; top: -15%; width: 160%; height: 130%; rotate: -7deg; display: none; background: #fff; }
+/* only when watching in a browser, never in a still or a render */
+#film-hud { position: fixed; z-index: 99; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; font: 600 13px/1.4 system-ui, sans-serif; zoom: 1; }
